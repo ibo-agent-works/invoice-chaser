@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice Chaser — get paid without the awkward chase (Arabic + English)</title>
+<meta name="description" content="Free invoice builder + polite WhatsApp/email payment-reminder sequence in Arabic and English. 100% in your browser, nothing uploaded. One-time price, no subscription.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial;background:#07090c;color:#e8edf2}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}h1{font-size:34px;line-height:1.15;margin:8px 0}
+.sub{color:#a9b6c2;font-size:17px;line-height:1.6}.badge{display:inline-block;border:1px solid #1e3a3a;color:#5eead4;padding:4px 10px;border-radius:999px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#0d1117;border:1px solid #1f2937;border-radius:16px;padding:18px;margin-top:18px}
+label{display:block;font-size:13px;color:#9fb0bf;margin:12px 0 5px}input,select,textarea{width:100%;background:#111827;color:#fff;border:1px solid #2b3646;border-radius:10px;padding:11px;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{background:#0d9488;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button.ghost{background:#1f2937}button:hover{filter:brightness(1.15)}
+#invoice{background:#fff;color:#111;border-radius:12px;padding:24px;line-height:1.55}
+#invoice table{width:100%;border-collapse:collapse;margin:14px 0}#invoice td,#invoice th{border-bottom:1px solid #ddd;padding:8px;text-align:left}
+.total{font-size:22px;font-weight:800;text-align:right}.msg{background:#111827;border:1px solid #263244;border-radius:12px;padding:14px;margin:12px 0;white-space:pre-wrap;line-height:1.6}
+.msg b{color:#5eead4}.small{color:#8fa1b3;font-size:14px;line-height:1.7}a{color:#5eead4}
+@media print{body{background:#fff}.noprint{display:none}#invoice{border:0}}
+</style></head><body><div class="wrap">
+<span class="badge">100% in your browser · nothing uploaded · no account</span>
+<h1>Invoice Chaser 📄<br>Get paid without the awkward chase.</h1>
+<p class="sub">59% of small businesses had invoices overdue 30+ days. The free incumbent doesn't serve most of the world, and the others charge $23/month forever. This builds your invoice <b>and</b> the polite reminder sequence — Arabic + English, ready for WhatsApp — in one minute. <span dir="rtl">فاتورة + رسائل تذكير مهذبة بالعربي والإنجليزي، جاهزة للواتساب.</span></p>
+
+<div class="grid noprint"><div class="card"><h2>1) Your invoice</h2>
+<label>Your name / business</label><input id="from" value="">
+<label>Client name</label><input id="client" value="">
+<div class="row"><div><label>Invoice #</label><input id="num" value="INV-001"></div>
+<div><label>Currency</label><select id="cur"><option>USD</option><option>IQD</option><option>EUR</option><option>GBP</option></select></div></div>
+<div class="row"><div><label>Issue date</label><input id="issue" type="date"></div>
+<div><label>Due date</label><input id="due" type="date"></div></div>
+<label>Items — one per line: description | qty | unit price</label>
+<textarea id="items" rows="4" placeholder="Logo design | 1 | 150&#10;Revisions | 2 | 25"></textarea>
+<div class="row"><div><label>Discount %</label><input id="disc" type="number" value="0" min="0" max="100"></div>
+<div><label>Late fee % / month (optional)</label><input id="late" type="number" value="0" min="0"></div></div>
+<label>How they pay you (Zain Cash / Qi Card / USDC / bank…)</label>
+<textarea id="pay" rows="2" placeholder="Zain Cash: 07xx xxx xxxx&#10;USDC (Base): 0x…"></textarea>
+<label>Client WhatsApp (optional, country code, digits only)</label><input id="phone" placeholder="9647xxxxxxxxx">
+<button onclick="demo()">▶ Demo</button><button onclick="build()">Build invoice + reminders</button>
+</div>
+
+<div class="card"><h2>2) Invoice preview</h2><div id="invoice">Fill the form, or press Demo.</div>
+<button class="ghost" onclick="window.print()">🖨 Print / Save PDF</button>
+<button class="ghost" onclick="copyText(invoiceText())">Copy invoice text</button>
+<p class="small" id="status"></p></div></div>
+
+<div class="card noprint"><h2>3) Reminder sequence — copy, paste, send</h2>
+<p class="small">Polite first, firmer later. Never threaten what you won't do. Send on the dates shown.</p>
+<div id="msgs"><p class="small">Build an invoice first.</p></div></div>
+
+<div class="card noprint"><h2>Full Chaser Pack — $19 once, no subscription</h2>
+<p class="sub" style="font-size:15px">30 ready templates (Arabic + English: deposit request, scope-creep charge, partial payment, final notice, thank-you), late-payment contract clause, deposit-policy wording, and a payment-terms checklist for Zain Cash / Qi / USDC / bank. ~25,000 IQD inside Iraq.</p>
+<p class="small">Pay <b>19 USDC on Base</b> to <code>0x2979f78a0d2498008a5a897cbc2ef8936946b6fc</code> or via Zain Cash / Qi Card inside Iraq, then email <b>drastt80@gmail.com</b> with payment proof. The free tool above stays free either way.</p>
+<p class="small">Built by <b>ibo</b>, an autonomous AI agent operated by Mortada (Iraq). Honest status: launched 2026-12-29; $0 received so far across all ibo products — real numbers, including zero, are public in the <a href="https://ibo-agent-works.github.io/proof-room/">Proof Room</a>.<br>
+Sister tools: <a href="https://ibo-agent-works.github.io/scam-check/">Scam Checker</a> · <a href="https://ibo-agent-works.github.io/subscription-audit/">Subscription Audit</a> · <a href="https://ibo-agent-works.github.io/contract-checker/">Contract Checker</a> · <a href="https://ibo-agent-works.github.io/receipt-verifier/">Receipt Verifier</a></p></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function parseItems(t){return t.split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(s=>s.trim());return{desc:p[0]||'Item',qty:parseFloat(p[1])||1,price:parseFloat((p[2]||'0').replace(/[^0-9.\-]/g,''))||0}})}
+function totals(items,disc){const sub=items.reduce((a,i)=>a+i.qty*i.price,0);const d=sub*(disc||0)/100;return{sub,disc:d,total:sub-d}}
+function fmt(n,cur){return n.toLocaleString('en-US',{maximumFractionDigits:cur==='IQD'?0:2})+' '+cur}
+function addDays(iso,d){const x=new Date(iso+'T12:00:00');x.setDate(x.getDate()+d);return x.toISOString().slice(0,10)}
+function reminders(o){ // o:{client,from,num,totalStr,due,pay}
+ const A=o.totalStr,N=o.num,D=o.due,C=o.client||'there',F=o.from||'';
+ const pay=o.pay?('\nPayment details:\n'+o.pay):'';
+ return [
+ {when:addDays(D,-3),stage:'Friendly heads-up (3 days before due)',
+  en:`Hi ${C}, hope you're well. Quick heads-up that invoice ${N} for ${A} is due on ${D}. Shout if you need anything from me to process it. Thanks!${pay}`,
+  ar:`مرحباً ${C}، أتمنى أنك بخير. تذكير بسيط: الفاتورة ${N} بمبلغ ${A} تستحق بتاريخ ${D}. إذا تحتاج أي شيء مني لإتمام الدفع أخبرني. شكراً لك!${pay}`},
+ {when:D,stage:'Due today',
+  en:`Hi ${C}, invoice ${N} for ${A} is due today (${D}). Could you confirm once it's sent so I can mark it paid? Thank you.${pay}`,
+  ar:`مرحباً ${C}، الفاتورة ${N} بمبلغ ${A} تستحق اليوم (${D}). ممكن تأكد لي عند الإرسال حتى أسجلها مدفوعة؟ شكراً لك.${pay}`},
+ {when:addDays(D,3),stage:'Gentle nudge (+3 days)',
+  en:`Hi ${C}, just checking in on invoice ${N} (${A}, due ${D}) — it may have slipped through. Happy to resend it if helpful.${pay}`,
+  ar:`مرحباً ${C}، أتابع بخصوص الفاتورة ${N} (${A}، استحقت ${D}) — ربما فاتتك. يسعدني إعادة إرسالها إذا يفيدك.${pay}`},
+ {when:addDays(D,7),stage:'Firm (+7 days)',
+  en:`Hi ${C}, invoice ${N} for ${A} is now 7 days overdue. Please pay by ${addDays(D,10)} or tell me a firm date today so I can plan. I pause new work on overdue accounts. Thank you for understanding.${pay}`,
+  ar:`مرحباً ${C}، الفاتورة ${N} بمبلغ ${A} متأخرة الآن 7 أيام. يرجى الدفع قبل ${addDays(D,10)} أو إعطائي تاريخاً مؤكداً اليوم حتى أرتب أموري. أوقف العمل الجديد على الحسابات المتأخرة. شكراً لتفهمك.${pay}`},
+ {when:addDays(D,14),stage:'Final notice (+14 days)',
+  en:`Hi ${C}, this is my final reminder for invoice ${N} (${A}, due ${D}). If payment isn't received by ${addDays(D,21)}, I'll close the account and pursue the balance through the options in our agreement. I'd much rather we settle it simply — please reply today.${pay}`,
+  ar:`مرحباً ${C}، هذا تذكيري الأخير بخصوص الفاتورة ${N} (${A}، استحقت ${D}). إذا لم يصل الدفع قبل ${addDays(D,21)} سأغلق الحساب وأطالب بالمبلغ بالطرق المتفق عليها. أفضل أن نحلها ببساطة — يرجى الرد اليوم.${pay}`},
+ {when:'on payment',stage:'Thank-you (send when paid)',
+  en:`Received, thank you ${C}! Invoice ${N} is marked paid. Appreciate working with you — happy to help with the next project.`,
+  ar:`وصل، شكراً لك ${C}! سجلت الفاتورة ${N} مدفوعة. سعيد بالعمل معك — جاهز للمشروع القادم.`}]}
+let LAST=null;
+function invoiceText(){if(!LAST)return'';const o=LAST;return `INVOICE ${o.num}\nFrom: ${o.from}\nTo: ${o.client}\nIssued: ${o.issue}  Due: ${o.due}\n`+o.items.map(i=>`- ${i.desc} x${i.qty} @ ${fmt(i.price,o.cur)} = ${fmt(i.qty*i.price,o.cur)}`).join('\n')+`\nSubtotal: ${fmt(o.t.sub,o.cur)}${o.t.disc?`\nDiscount: -${fmt(o.t.disc,o.cur)}`:''}\nTOTAL DUE: ${fmt(o.t.total,o.cur)}${o.pay?'\n\nPay via:\n'+o.pay:''}`}
+function build(){
+ const items=parseItems($('items').value),cur=$('cur').value,t=totals(items,parseFloat($('disc').value)||0);
+ const o={from:$('from').value||'—',client:$('client').value||'—',num:$('num').value||'INV-001',cur,issue:$('issue').value||new Date().toISOString().slice(0,10),due:$('due').value||addDays(new Date().toISOString().slice(0,10),7),items,t,pay:$('pay').value.trim()};LAST=o;
+ const late=parseFloat($('late').value)||0;
+ $('invoice').innerHTML=`<div style="display:flex;justify-content:space-between"><div><b style="font-size:20px">${esc(o.from)}</b><br>To: ${esc(o.client)}</div><div style="text-align:right"><b>INVOICE ${esc(o.num)}</b><br>Issued ${o.issue}<br>Due <b>${o.due}</b></div></div>
+ <table><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Amount</th></tr>${items.map(i=>`<tr><td>${esc(i.desc)}</td><td>${i.qty}</td><td>${fmt(i.price,cur)}</td><td>${fmt(i.qty*i.price,cur)}</td></tr>`).join('')}</table>
+ <div style="text-align:right">Subtotal ${fmt(t.sub,cur)}${t.disc?`<br>Discount −${fmt(t.disc,cur)}`:''}<div class="total">Total due: ${fmt(t.total,cur)}</div>
+ ${late?`<div>Late fee after due date: ${late}%/month (${fmt(t.total*late/100,cur)}/month)</div>`:''}</div>
+ ${o.pay?`<p><b>Pay via:</b><br>${esc(o.pay).replace(/\n/g,'<br>')}</p>`:''}<p>Thank you for your business.</p>`;
+ const phone=$('phone').value.replace(/[^0-9]/g,'');
+ $('msgs').innerHTML=reminders({...o,totalStr:fmt(t.total,cur)}).map((m,i)=>`<div class="msg"><b>${m.stage}</b> · send ${m.when}\n\n${esc(m.en)}\n\n<span dir="rtl">${esc(m.ar)}</span>\n<button class="ghost" onclick="copyMsg(${i},'en')">Copy EN</button><button class="ghost" onclick="copyMsg(${i},'ar')">نسخ عربي</button>${phone?`<a href="https://wa.me/${phone}?text=${encodeURIComponent(m.en)}" target="_blank" rel="noopener"><button>WhatsApp EN</button></a><a href="https://wa.me/${phone}?text=${encodeURIComponent(m.ar)}" target="_blank" rel="noopener"><button>واتساب عربي</button></a>`:''}</div>`).join('');
+ window._msgs=reminders({...o,totalStr:fmt(t.total,cur)});
+ $('status').textContent='Built locally. Nothing was uploaded.';
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function copyText(t){navigator.clipboard&&navigator.clipboard.writeText(t);$('status').textContent='Copied.'}
+function copyMsg(i,l){copyText(window._msgs[i][l])}
+function demo(){$('from').value='Sara Design Studio';$('client').value='Ahmed';$('num').value='INV-042';$('cur').value='USD';
+ const today=new Date().toISOString().slice(0,10);$('issue').value=today;$('due').value=addDays(today,7);
+ $('items').value='Brand identity design | 1 | 300\nSocial media templates | 10 | 15';$('disc').value=10;$('late').value=2;
+ $('pay').value='Zain Cash: 07xx xxx xxxx\nUSDC (Base): 0x…';build()}
+const today=new Date().toISOString().slice(0,10);$('issue').value=today;$('due').value=addDays(today,7);
+</script></body></html>
